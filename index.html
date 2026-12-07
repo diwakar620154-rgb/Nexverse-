@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXVERSE | Beyond Imagination</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#080916;--panel:#111329;--panel2:#191a38;
+  --purple:#9368ff;--pink:#c18aff;
+  --text:#f4f0ff;--muted:#aaa8c7;
+  --border:rgba(190,160,255,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:radial-gradient(ellipse at 70% 0%,#211344 0%,transparent 40%),var(--bg);
+  color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;position:fixed;inset:0 auto 0 0;
+  background:rgba(10,11,29,.97);border-right:1px solid var(--border);
+  padding:25px 17px;z-index:10;display:flex;flex-direction:column;
+  transition:.25s
+}
+.logo{font:700 25px 'Space Grotesk';letter-spacing:2px;margin:5px 10px 35px}
+.logo span{color:var(--pink)}
+.nav-label{font-size:10px;color:#77758f;letter-spacing:2px;margin:15px 12px 10px}
+.nav-btn{
+  width:100%;border:0;background:transparent;color:var(--muted);
+  text-align:left;padding:13px 14px;border-radius:12px;margin:3px 0;
+  font-size:14px;transition:.2s
+}
+.nav-btn:hover,.nav-btn.active{
+  background:linear-gradient(100deg,rgba(145,98,255,.25),rgba(145,98,255,.06));
+  color:white
+}
+.nav-btn.active{border-left:3px solid var(--purple)}
+.sidebar-bottom{margin-top:auto;color:#77758f;font-size:11px;padding:15px 10px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 4%;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:12px}
+.topbar small{color:var(--muted)}
+.top-actions{display:flex;gap:10px;align-items:center}
+.avatar{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#9768ff,#d18aff);font-weight:bold
+}
+.menu-toggle{display:none}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.15}
+h2{font-size:24px;margin-bottom:8px}
+h3{font-size:17px}
+p{color:var(--muted);line-height:1.65}
+.hero{
+  padding:42px;border:1px solid var(--border);border-radius:25px;
+  background:linear-gradient(115deg,rgba(91,54,157,.4),rgba(25,24,57,.8));
+  position:relative;overflow:hidden;margin-bottom:25px
+}
+.hero:after{content:"✧";position:absolute;right:8%;top:12%;font-size:120px;color:rgba(211,174,255,.16)}
+.hero p{max-width:570px;margin:14px 0 22px}
+.gradient-text{background:linear-gradient(90deg,#c5a9ff,#f0b5ff);color:transparent;background-clip:text}
+.btn{
+  border:1px solid var(--border);border-radius:11px;padding:11px 17px;
+  color:white;background:rgba(255,255,255,.06);font-weight:600
+}
+.btn.primary{background:linear-gradient(100deg,#7950e8,#a36aff);border:0}
+.btn:hover{filter:brightness(1.15)}
+.btn.small{padding:7px 11px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{
+  background:linear-gradient(145deg,rgba(25,25,54,.95),rgba(15,16,37,.95));
+  border:1px solid var(--border);border-radius:17px;padding:20px;
+  transition:.2s;min-width:0
+}
+.card:hover{border-color:rgba(175,135,255,.5);transform:translateY(-2px)}
+.card p{font-size:13px;margin:9px 0 15px}
+.icon{
+  width:43px;height:43px;display:grid;place-items:center;border-radius:13px;
+  background:rgba(145,104,255,.17);font-size:21px;margin-bottom:15px
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.stat{padding:17px;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:15px}
+.stat strong{font:700 27px 'Space Grotesk';display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.tag{font-size:10px;color:#d2baff;background:rgba(145,104,255,.15);padding:5px 9px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.search,.field input,.field textarea,.field select{
+  width:100%;padding:13px 15px;background:#0c0e22;
+  border:1px solid var(--border);border-radius:10px;color:white;outline:none
+}
+.search{margin:15px 0;background:#111329}
+.field{margin:13px 0}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.field textarea{min-height:100px;resize:vertical}
+.field select option{background:#111329}
+.form-card{max-width:650px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:15px}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item-date{font-size:11px;color:#85839f;margin-top:8px}
+.footer{padding:30px 0 10px;color:#77758f;font-size:11px;text-align:center}
+.mobile-overlay{display:none}
+@media(max-width:900px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%;padding:20px 5%}
+ .menu-toggle{display:inline-block}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:9}
+}
+@media(max-width:560px){
+ .grid{grid-template-columns:1fr}
+ .hero{padding:27px 22px}
+ .stats{gap:8px}
+ .stat{padding:12px}
+ .stat strong{font-size:22px}
+ .topbar{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">NEX<span>VERSE</span></div>
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-btn active" data-page="dashboard" onclick="go('dashboard')">◈ &nbsp; Dashboard</button>
+  <button class="nav-btn" data-page="explore" onclick="go('explore')">✧ &nbsp; Explore</button>
+  <button class="nav-btn" data-page="modules" onclick="go('modules')">▦ &nbsp; Modules</button>
+  <button class="nav-btn" data-page="lab" onclick="go('lab')">✎ &nbsp; Creation Lab</button>
+  <button class="nav-btn" data-page="community" onclick="go('community')">◎ &nbsp; Community</button>
+  <div class="nav-label">PERSONAL</div>
+  <button class="nav-btn" data-page="space" onclick="go('space')">◇ &nbsp; My Space</button>
+  <button class="nav-btn" data-page="control" onclick="go('control')">⚙ &nbsp; Control Center</button>
+  <div class="sidebar-bottom">NEXVERSE · YOUR DIGITAL UNIVERSE<br><br>Version 1.0 · Demo</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn menu-toggle" onclick="toggleMenu()">☰</button>
+    <div><strong id="topTitle">Dashboard</strong><br><small>Explore beyond imagination</small></div>
+  </div>
+  <div class="top-actions"><span style="font-size:12px;color:var(--muted)">Welcome, Creator</span><div class="avatar">N</div></div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="hero">
+    <span class="tag">YOUR UNIVERSE STARTS HERE</span>
+    <h1>Think Beyond.<br><span class="gradient-text">Create Without Limits.</span></h1>
+    <p>Discover ideas, explore technology, build projects and create your own digital world with NEXVERSE.</p>
+    <button class="btn primary" onclick="go('explore')">Explore Universe ↗</button>
+    <button class="btn" onclick="go('lab')">Create Project +</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="projectCount">0</strong><span>My Projects</span></div>
+    <div class="stat"><strong id="postCount">0</strong><span>My Posts</span></div>
+    <div class="stat"><strong>06</strong><span>Explore Categories</span></div>
+  </div>
+  <div class="section-head"><h2>Quick Access</h2></div>
+  <div class="grid">
+    <div class="card" onclick="go('explore')"><div class="icon">✧</div><h3>Explore Universe</h3><p>Discover ideas and new possibilities.</p><span class="tag">DISCOVER</span></div>
+    <div class="card" onclick="go('modules')"><div class="icon">▦</div><h3>Modules</h3><p>Explore useful digital tools.</p><span class="tag">TOOLS</span></div>
+    <div class="card" onclick="go('lab')"><div class="icon">✎</div><h3>Creation Lab</h3><p>Turn your ideas into projects.</p><span class="tag">CREATE</span></div>
+  </div>
+  <div class="section-head"><h2>Recent Projects</h2><button class="btn small" onclick="go('space')">View all</button></div>
+  <div id="recentProjects"></div>
+</section>
+
+<section class="page" id="explore">
+  <span class="tag">DISCOVERY CENTER</span>
+  <h1>Explore the <span class="gradient-text">Unknown.</span></h1>
+  <p>Choose a world and start discovering something new.</p>
+  <input class="search" id="exploreSearch" placeholder="Search categories..." oninput="filterCards('exploreSearch','exploreGrid')">
+  <div class="grid" id="exploreGrid">
+    <div class="card" data-search="artificial intelligence ai"><div class="icon">🤖</div><h3>Artificial Intelligence</h3><p>Explore intelligent systems and automation.</p><button class="btn small" onclick="showInfo('Artificial Intelligence','AI develops computer systems that can recognise patterns, understand language and make predictions.')">Discover ↗</button></div>
+    <div class="card" data-search="technology innovation"><div class="icon">⚡</div><h3>Technology</h3><p>Discover inventions changing our world.</p><button class="btn small" onclick="showInfo('Technology','Technology applies scientific knowledge to solve problems. It includes computers, electronics and communication systems.')">Discover ↗</button></div>
+    <div class="card" data-search="automotive cars vehicles engines"><div class="icon">🚘</div><h3>Automotive</h3><p>Explore vehicles, engines and mechanics.</p><button class="btn small" onclick="showInfo('Automotive','Automotive engineering deals with vehicle design, engines, transmission, suspension and vehicle safety.')">Discover ↗</button></div>
+    <div class="card" data-search="science physics chemistry"><div class="icon">🔬</div><h3>Science</h3><p>Understand the universe through discovery.</p><button class="btn small" onclick="showInfo('Science','Science uses observation and experiments to understand nature. Physics, chemistry and biology are important branches.')">Discover ↗</button></div>
+    <div class="card" data-search="programming coding software"><div class="icon">💻</div><h3>Programming</h3><p>Learn how websites and software are built.</p><button class="btn small" onclick="showInfo('Programming','Programming means writing instructions that computers can execute. HTML, CSS and JavaScript help build websites.')">Discover ↗</button></div>
+    <div class="card" data-search="design creativity art"><div class="icon">🎨</div><h3>Design & Creativity</h3><p>Bring your imagination to life.</p><button class="btn small" onclick="showInfo('Design & Creativity','Design combines creativity and problem-solving to make useful and attractive experiences.')">Discover ↗</button></div>
+  </div>
+  <div class="section-head"><h2>Share an Idea</h2></div>
+  <div class="card form-card">
+    <div class="field"><label>Post title</label><input id="postTitle" placeholder="Give your idea a title"></div>
+    <div class="field"><label>Your content</label><textarea id="postContent" placeholder="Share your thoughts..."></textarea></div>
+    <button class="btn primary" onclick="publishPost()">Publish Post</button>
+  </div>
+</section>
+
+<section class="page" id="modules">
+  <span class="tag">DIGITAL TOOLBOX</span>
+  <h1>Explore <span class="gradient-text">Modules.</span></h1>
+  <p>Small tools and experiences inside your digital universe.</p>
+  <input class="search" id="moduleSearch" placeholder="Search modules..." oninput="filterCards('moduleSearch','moduleGrid')">
+  <div class="grid" id="moduleGrid">
+    <div class="card"><div class="icon">📓</div><h3>Idea Notebook</h3><p>Save thoughts and ideas in My Space.</p><button class="btn small" onclick="go('space')">Open</button></div>
+    <div class="card"><div class="icon">📋</div><h3>Project Planner</h3><p>Organise your project ideas.</p><button class="btn small" onclick="go('lab')">Open</button></div>
+    <div class="card"><div class="icon">🧠</div><h3>Learning Hub</h3><p>Explore topics and discoveries.</p><button class="btn small" onclick="go('explore')">Open</button></div>
+    <div class="card"><div class="icon">🌐</div><h3>Creator Feed</h3><p>View posts saved in this browser.</p><button class="btn small" onclick="go('community')">Open</button></div>
+    <div class="card"><div class="icon">🛠️</div><h3>Creation Studio</h3><p>Build and manage project ideas.</p><button class="btn small" onclick="go('lab')">Open</button></div>
+    <div class="card"><div class="icon">✨</div><h3>Personal Space</h3><p>Keep your projects and posts together.</p><button class="btn small" onclick="go('space')">Open</button></div>
+  </div>
+  <div class="section-head"><h2>Create a Custom Module Idea</h2></div>
+  <div class="card form-card">
+    <div class="field"><label>Module name</label><input id="moduleName" placeholder="Example: Vehicle Explorer"></div>
+    <div class="field"><label>Description</label><textarea id="moduleDescription" placeholder="What should this module do?"></textarea></div>
+    <button class="btn primary" onclick="createModule()">Add Module</button>
+  </div>
+  <div class="section-head"><h2>My Custom Modules</h2></div>
+  <div id="customModules"></div>
+</section>
+
+<section class="page" id="lab">
+  <span class="tag">BUILD SOMETHING NEW</span>
+  <h1>Creation <span class="gradient-text">Lab.</span></h1>
+  <p>Your ideas deserve a place to grow.</p>
+  <div class="card form-card" style="margin-top:20px">
+    <h3 id="projectFormTitle">Create a New Project</h3>
+    <div class="field"><label>Project name</label><input id="projectName" placeholder="Enter project name"></div>
+    <div class="field"><label>Category</label>
+      <select id="projectCategory">
+        <option>Technology</option><option>Automotive</option><option>Artificial Intelligence</option><option>Science</option><option>Programming</option><option>Design</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label>Description</label><textarea id="projectDescription" placeholder="Describe your project idea..."></textarea></div>
+    <button class="btn primary" id="projectSubmit" onclick="saveProject()">Create Project +</button>
+    <button class="btn" id="cancelEdit" style="display:none" onclick="resetProjectForm()">Cancel</button>
+  </div>
+  <div class="section-head"><h2>My Projects</h2></div>
+  <div id="projectList"></div>
+</section>
+
+<section class="page" id="community">
+  <span class="tag">CREATOR COMMUNITY</span>
+  <h1>Ideas Connect <span class="gradient-text">Us.</span></h1>
+  <p>Posts saved on this browser appear here.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="field"><label>Title</label><input id="communityTitle" placeholder="Post title"></div>
+    <div class="field"><label>Message</label><textarea id="communityContent" placeholder="Write your message..."></textarea></div>
+    <button class="btn primary" onclick="publishCommunityPost()">Publish</button>
+  </div>
+  <div class="section-head"><h2>Community Feed</h2></div>
+  <div id="communityFeed"></div>
+</section>
+
+<section class="page" id="space">
+  <span class="tag">YOUR PERSONAL CORNER</span>
+  <h1>My <span class="gradient-text">Space.</span></h1>
+  <p>Your saved projects, posts and creative activity.</p>
+  <div class="stats">
+    <div class="stat"><strong id="spaceProjects">0</strong><span>Projects</span></div>
+    <div class="stat"><strong id="spacePosts">0</strong><span>Posts</span></div>
+    <div class="stat"><strong id="spaceModules">0</strong><span>Modules</span></div>
+  </div>
+  <div class="section-head"><h2>Saved Projects</h2><button class="btn small" onclick="go('lab')">New Project +</button></div>
+  <div id="spaceProjectList"></div>
+  <div class="section-head"><h2>My Posts</h2></div>
+  <div id="spacePostList"></div>
+  <div class="section-head"><h2>My Notes</h2></div>
+  <div class="card">
+    <div class="field"><label>Personal notes</label><textarea id="personalNotes" placeholder="Write your ideas or reminders here..."></textarea></div>
+    <button class="btn primary" onclick="saveNotes()">Save Notes</button>
+    <p id="noteStatus" style="margin-top:10px;font-size:12px"></p>
+  </div>
+</section>
+
+<section class="page" id="control">
+  <span class="tag">OWNER WORKSPACE</span>
+  <h1>Control <span class="gradient-text">Center.</span></h1>
+  <p>Manage your local NEXVERSE demo.</p>
+  <div class="grid" style="margin-top:22px">
+    <div class="card"><div class="icon">📁</div><h3>Projects</h3><p id="controlProjects">0 saved projects</p></div>
+    <div class="card"><div class="icon">💬</div><h3>Posts</h3><p id="controlPosts">0 saved posts</p></div>
+    <div class="card"><div class="icon">▦</div><h3>Custom Modules</h3><p id="controlModules">0 custom modules</p></div>
+  </div>
+  <div class="section-head"><h2>Platform Information</h2></div>
+  <div class="card">
+    <p><strong style="color:white">Platform:</strong> NEXVERSE</p>
+    <p><strong style="color:white">Version:</strong> 1.0 Front-end demo</p>
+    <p><strong style="color:white">Storage:</strong> This browser's local storage</p>
+    <p><strong style="color:white">Online accounts:</strong> Not connected</p>
+    <p><strong style="color:white">Public publishing:</strong> Not connected</p>
+  </div>
+  <div class="section-head"><h2>Data Management</h2></div>
+  <div class="card">
+    <h3>Clear local demo data</h3>
+    <p>This removes saved projects, posts, custom modules and notes from this browser. It does not delete your HTML code.</p>
+    <button class="btn" style="margin-top:14px;border-color:#b45b75;color:#ff9ab3" onclick="clearData()">Clear My Data</button>
+  </div>
+</section>
+
+<div class="footer">NEXVERSE © 2026 · Imagine More. Create More.</div>
+</main>
+</div>
+
+<script>
+function getData(key){
+  try{return JSON.parse(localStorage.getItem(key))||[]}
+  catch(e){return []}
+}
+function setData(key,value){
+  localStorage.setItem(key,JSON.stringify(value))
+}
+let projects=getData('nexverseProjects');
+let posts=getData('nexversePosts');
+let modules=getData('nexverseModules');
+let editingId=null;
+
+function safe(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c])
+}
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show')
+}
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.getElementById(page).classList.add('active');
+  const titles={dashboard:'Dashboard',explore:'Explore',modules:'Modules',lab:'Creation Lab',community:'Community',space:'My Space',control:'Control Center'};
+  document.getElementById('topTitle').textContent=titles[page]||page;
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  refresh();
+  window.scrollTo(0,0)
+}
+function showInfo(title,message){alert(title+'\n\n'+message)}
+function filterCards(inputId,gridId){
+  const query=document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#'+gridId+' .card').forEach(card=>{
+    const searchable=(card.dataset.search||card.innerText).toLowerCase();
+    card.style.display=searchable.includes(query)?'':'none'
+  })
+}
+function saveProject(){
+  const name=document.getElementById('projectName').value.trim();
+  const category=document.getElementById('projectCategory').value;
+  const description=document.getElementById('projectDescription').value.trim();
+  if(!name){alert('Please enter a project nam
